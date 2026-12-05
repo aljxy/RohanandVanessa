@@ -1,0 +1,19 @@
+/* Supplemental cinematic-mode states (letterboxing, fullscreen) */
+.cinema-canvas.is-letterboxed { background: #000; }
+.cinema-canvas.is-letterboxed .cinema-scene--photo img { object-fit: contain; }
+
+#cinematic-player:fullscreen { background: #000; }
+
+.cinema-exit-hint {
+  position: absolute;
+  top: 44px; left: 32px;
+  z-index: 3;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .cinema-exit-hint { display: none; }
+}

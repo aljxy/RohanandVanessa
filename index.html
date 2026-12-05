@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr. &amp; Mrs. Simpson — A Celebration of Love, Faith &amp; Forever</title>
+<meta name="description" content="The wedding album of Mr. and Mrs. Simpson — a cinematic celebration of love, faith and forever.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/invitation.css">
+<link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/scripture.css">
+<link rel="stylesheet" href="css/layouts.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/slideshows.css">
+<link rel="stylesheet" href="css/cinematic.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<noscript>
+  <style>
+    #invitation-screen, #entrance-transition { display: none !important; }
+    #album-app { display: block !important; }
+  </style>
+</noscript>
+</head>
+<body>
+<a class="skip-link" href="#hero-heading">Skip to the wedding album</a>
+
+<!-- ============ EXCLUSIVE WEDDING INVITATION ============ -->
+<div id="invitation-screen" role="dialog" aria-label="Wedding invitation">
+  <div class="invitation-card">
+    <div class="invitation-card__photo">
+      <img src="images-web/900/photo-045.jpg"
+           srcset="images-web/480/photo-045.jpg 480w, images-web/900/photo-045.jpg 900w, images-web/1600/photo-045.jpg 1600w"
+           sizes="(max-width: 880px) 100vw, 50vw"
+           alt="Mr. and Mrs. Simpson sharing a golden-hour kiss overlooking the island"
+           fetchpriority="high">
+      <span class="invitation-card__photo-caption">Together, forever.</span>
+    </div>
+    <div class="invitation-card__content">
+      <svg class="invitation-card__monogram monogram" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text x="24" y="32" text-anchor="middle" font-family="'Playfair Display', serif" font-size="22" fill="currentColor">S</text>
+      </svg>
+      <span class="invitation-card__label eyebrow">A Celebration of Love</span>
+      <h1 class="invitation-card__title">Mr. &amp; Mrs. Simpson</h1>
+      <hr class="invitation-card__divider">
+      <p class="invitation-card__subtitle">The Beginning of Forever</p>
+      <div class="invitation-card__scripture">
+        <blockquote>&ldquo;What therefore God hath joined together, let not man put asunder.&rdquo;</blockquote>
+        <cite>Mark 10:9 — KJV</cite>
+      </div>
+      <p class="invitation-card__statement">Step inside and relive the beautiful moments, cherished memories and timeless love that marked the beginning of their forever.</p>
+      <button type="button" class="enter-button" id="enter-album-btn">
+        <span>Enter the Album</span>
+        <span class="enter-button__arrow" aria-hidden="true">&#8594;</span>
+      </button>
+      <p class="invitation-card__caption">A day to remember. A lifetime to cherish.</p>
+    </div>
+  </div>
+</div>
+
+<div id="entrance-transition" aria-hidden="true"></div>
+
+<!-- ============ MAIN WEDDING ALBUM ============ -->
+<div id="album-app" hidden inert>
+
+  <header id="floating-navigation">
+    <nav class="nav-capsule" aria-label="Chapter navigation">
+      <a class="nav-brand" href="#hero">
+        <svg class="nav-brand__mono monogram" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text x="24" y="32" text-anchor="middle" font-family="'Playfair Display', serif" font-size="22" fill="currentColor">S</text>
+        </svg>
+        <span class="nav-brand__word">Mr. &amp; Mrs. Simpson</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#love-story">Our Story</a></li>
+        <li><a href="#ceremony">Ceremony</a></li>
+        <li><a href="#groom">Portraits</a></li>
+        <li><a href="#celebration">Celebration</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#film-preview" class="nav-film">Watch the Film</a></li>
+      </ul>
+      <button type="button" id="return-to-invitation" data-return-invitation>
+        <span class="label-text">Return to Invitation</span>
+        <span aria-hidden="true">&#8634;</span>
+      </button>
+      <button type="button" class="nav-menu-toggle" id="nav-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-progress"><div class="nav-progress__bar"></div></div>
+    </nav>
+  </header>
+
+  <div id="mobile-nav-overlay">
+    <div class="mobile-nav-header">
+      <svg class="monogram" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="var(--c-deep-gold)" stroke-width="1"/>
+        <text x="24" y="32" text-anchor="middle" font-family="'Playfair Display', serif" font-size="22" fill="var(--c-deep-gold)">S</text>
+      </svg>
+      <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-nav-list">
+      <li><a href="#hero"><span class="num">01</span> Home</a></li>
+      <li><a href="#love-story"><span class="num">02</span> Our Story</a></li>
+      <li><a href="#ceremony"><span class="num">03</span> Ceremony</a></li>
+      <li><a href="#groom"><span class="num">04</span> Portraits</a></li>
+      <li><a href="#celebration"><span class="num">05</span> Celebration</a></li>
+      <li><a href="#gallery"><span class="num">06</span> Gallery</a></li>
+      <li><a href="#film-preview"><span class="num">07</span> Watch the Film</a></li>
+    </ul>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="hero">
+      <div class="hero-slides" id="hero-slides"></div>
+      <div class="hero-controls">
+        <button type="button" id="hero-prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="hero-pause" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+        <button type="button" id="hero-next" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="hero-content">
+        <span class="eyebrow">A Celebration of Love, Faith &amp; Forever</span>
+        <h1 class="display-title display-title--light" id="hero-heading">MR. &amp; MRS. SIMPSON</h1>
+        <p class="subtitle" style="color:var(--c-pale-gold)">The Beginning of Forever</p>
+        <div class="hero-scripture" data-scripture="1cor-13-13">
+          <blockquote>&ldquo;And now abideth faith, hope, charity, these three; but the greatest of these is charity.&rdquo;</blockquote>
+          <cite>1 Corinthians 13:13, KJV</cite>
+        </div>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ A LOVE STORY ============ -->
+    <section id="love-story" class="chapter chapter--porcelain">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number">CHAPTER ONE</span>
+          <span class="eyebrow">A Love Story</span>
+          <h2 class="section-title">A Love Worth Remembering</h2>
+        </div>
+        <div class="love-story-grid" data-reveal-group>
+          <figure class="img-a" id="love-story-img-a" data-reveal></figure>
+          <figure class="img-b" id="love-story-img-b" data-reveal></figure>
+          <figure class="img-c" id="love-story-img-c" data-reveal></figure>
+          <div class="love-story-copy" data-reveal>
+            <p class="quote-text" data-quote>&ldquo;Every photograph holds a memory. Every memory tells a story.&rdquo;</p>
+            <p class="body-text">From their first hello to the altar and beyond, every frame of this day carries the quiet, steady joy of two people who chose each other — and keep choosing each other still.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SCRIPTURE INTERLUDE ============ -->
+    <section class="scripture-interlude" data-reveal="fade">
+      <svg class="scripture-interlude__mono monogram" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text x="24" y="32" text-anchor="middle" font-family="'Playfair Display', serif" font-size="22" fill="currentColor">S</text>
+      </svg>
+      <div class="scripture-interlude__text container" data-scripture="eccl-4-12">
+        <blockquote class="scripture-text">&ldquo;A threefold cord is not quickly broken.&rdquo;</blockquote>
+      </div>
+      <hr class="scripture-interlude__rule">
+      <cite class="scripture-interlude__ref scripture-reference" data-scripture="eccl-4-12">ECCLESIASTES 4:12 — KJV EXCERPT</cite>
+    </section>
+
+    <!-- ============ THE GROOM ============ -->
+    <section id="groom" class="chapter chapter--ivory">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number">CHAPTER TWO</span>
+          <span class="eyebrow">The Groom</span>
+          <h2 class="section-title">A Man of Quiet Devotion</h2>
+        </div>
+        <div class="portrait-chapter">
+          <div class="portrait-stage" id="groom-stage" data-reveal="scale">
+            <div class="portrait-dots" id="groom-dots"></div>
+          </div>
+          <div class="portrait-copy" data-reveal>
+            <p class="scripture-text" data-scripture="eph-5-25">&ldquo;Husbands, love your wives, even as Christ also loved the church, and gave himself for it.&rdquo;</p>
+            <cite class="scripture-reference" data-scripture="eph-5-25">EPHESIANS 5:25, KJV</cite>
+            <p class="body-text">Steady, warm and unmistakably joyful — every portrait of the groom carries the same quiet confidence of a man who has found exactly who he was looking for.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE BRIDE ============ -->
+    <section id="bride" class="chapter chapter--porcelain">
+      <div class="container">
+        <div class="chapter-head is-centered">
+          <span class="chapter-number">CHAPTER THREE</span>
+          <span class="eyebrow">The Bride</span>
+          <h2 class="section-title">Radiant, Graceful, Beloved</h2>
+        </div>
+        <div class="bride-carousel" id="bride-carousel" data-reveal="scale">
+          <div class="bride-carousel__track" id="bride-carousel-track"></div>
+        </div>
+        <div class="bride-carousel__progress" id="bride-carousel-progress"></div>
+        <div class="slide-nav" style="margin-top:4px;">
+          <button type="button" id="bride-carousel-prev" aria-label="Previous" style="background:none;border:1px solid var(--c-pale-gold);border-radius:50%;width:38px;height:38px;cursor:pointer;">&#8592;</button>
+          <button type="button" id="bride-carousel-next" aria-label="Next" style="background:none;border:1px solid var(--c-pale-gold);border-radius:50%;width:38px;height:38px;cursor:pointer;">&#8594;</button>
+        </div>
+        <div class="chapter-head is-centered" style="margin-top:48px;margin-bottom:0;" data-reveal>
+          <p class="scripture-text" data-scripture="prov-31-10">&ldquo;Who can find a virtuous woman? for her price is far above rubies.&rdquo;</p>
+          <cite class="scripture-reference" data-scripture="prov-31-10">PROVERBS 31:10, KJV</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SACRED COVENANT ============ -->
+    <section id="sacred-covenant" class="chapter chapter--ivory covenant">
+      <div class="container">
+        <svg class="covenant-ornament monogram" viewBox="0 0 48 48" aria-hidden="true" data-reveal="scale">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text x="24" y="32" text-anchor="middle" font-family="'Playfair Display', serif" font-size="22" fill="currentColor">S</text>
+        </svg>
+        <span class="chapter-number" data-reveal>CHAPTER FOUR</span>
+        <h2 class="section-title" style="margin:14px auto 24px;max-width:700px;" data-reveal>What God Has Joined Together</h2>
+        <div data-reveal data-scripture="gen-2-24">
+          <p class="scripture-text">&ldquo;And they shall be one flesh.&rdquo;</p>
+          <cite class="scripture-reference">GENESIS 2:24 — KJV EXCERPT</cite>
+        </div>
+        <div class="covenant-media" id="covenant-media" data-reveal="scale"></div>
+      </div>
+    </section>
+
+    <!-- ============ THE CEREMONY ============ -->
+    <section id="ceremony" class="chapter chapter--porcelain">
+      <div class="container">
+        <div class="chapter-head is-centered">
+          <span class="chapter-number">CHAPTER FIVE</span>
+          <span class="eyebrow">The Ceremony</span>
+          <h2 class="section-title">A Sacred Exchange of Vows</h2>
+        </div>
+        <div class="ceremony-stage" id="ceremony-stage" data-reveal="scale">
+          <span class="ceremony-caption" id="ceremony-caption"></span>
+          <div class="ceremony-nav">
+            <button type="button" id="ceremony-prev" aria-label="Previous moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button type="button" id="ceremony-next" aria-label="Next moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="scripture-overlay" id="ceremony-scripture-overlay" style="margin-top:40px;" data-reveal="scale">
+          <div class="scripture-overlay__content" data-scripture="1cor-13-7">
+            <blockquote class="scripture-text scripture-text--light">&ldquo;Beareth all things, believeth all things, hopeth all things, endureth all things.&rdquo;</blockquote>
+            <cite class="scripture-reference" style="color:var(--c-pale-gold);">1 CORINTHIANS 13:7, KJV</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WEDDING PARTY ============ -->
+    <section id="wedding-party" class="chapter chapter--ivory">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number">CHAPTER SIX</span>
+          <span class="eyebrow">The Wedding Party</span>
+          <h2 class="section-title">Surrounded by Love</h2>
+        </div>
+        <div class="bento-grid" id="wedding-party-grid" data-group="wedding-party"></div>
+        <div class="scripture-glass-wrap" id="wedding-party-glass" style="margin-top:48px;" data-reveal="scale">
+          <div class="scripture-glass" data-scripture="eccl-4-12">
+            <div class="scripture-glass__mark" aria-hidden="true">&rdquo;</div>
+            <blockquote class="scripture-text" style="font-size:1.3rem;">&ldquo;A threefold cord is not quickly broken.&rdquo;</blockquote>
+            <cite class="scripture-reference">ECCLESIASTES 4:12 — KJV EXCERPT</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE NEWLYWEDS ============ -->
+    <section id="newlyweds" class="chapter chapter--porcelain">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number">CHAPTER SEVEN</span>
+          <span class="eyebrow">The Newlyweds</span>
+          <h2 class="section-title">Two Hearts, One Covenant</h2>
+        </div>
+
+        <div class="newlyweds-split" style="margin-bottom:clamp(60px,10vw,120px);">
+          <figure id="newlyweds-split-a" data-reveal style="margin:0;border-radius:var(--radius-large);overflow:hidden;aspect-ratio:4/5;"></figure>
+          <div data-reveal style="display:flex;flex-direction:column;justify-content:center;gap:18px;">
+            <p class="quote-text" data-quote>&ldquo;A moment in time. A promise for eternity.&rdquo;</p>
+            <p class="body-text">In the quiet moments between the celebration — a glance, a held hand, a laugh shared only between them — forever quietly began.</p>
+          </div>
+          <figure id="newlyweds-split-b" data-reveal style="margin:0;border-radius:var(--radius-large);overflow:hidden;aspect-ratio:4/5;align-self:center;"></figure>
+        </div>
+
+        <div class="scroll-story" id="newlyweds-scroll-story" style="margin-bottom:clamp(60px,10vw,120px);">
+          <div class="scroll-story__sticky" id="scroll-story-sticky"></div>
+          <div class="scroll-story__steps">
+            <div class="scroll-story__step" data-step="0"></div>
+            <div class="scroll-story__step" data-step="1"></div>
+            <div class="scroll-story__step" data-step="2"></div>
+            <div class="scroll-story__step" data-step="3"></div>
+            <div class="scroll-story__step" data-step="4"></div>
+          </div>
+        </div>
+
+        <div class="chapter-head is-centered" data-reveal>
+          <p class="scripture-text" data-scripture="eccl-4-9">&ldquo;Two are better than one; because they have a good reward for their labour.&rdquo;</p>
+          <cite class="scripture-reference" data-scripture="eccl-4-9">ECCLESIASTES 4:9, KJV</cite>
+        </div>
+
+        <div class="wedding-book" data-reveal="scale">
+          <div class="book-stage" id="book-stage">
+            <div class="book-page left" id="book-page-left"></div>
+            <div class="book-seam"></div>
+            <div class="book-page right" id="book-page-right"></div>
+          </div>
+          <div class="book-controls">
+            <button type="button" id="book-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <span class="book-controls__label" id="book-page-label"></span>
+            <button type="button" id="book-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAMILY & FRIENDS ============ -->
+    <section id="family" class="chapter chapter--ivory">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number">CHAPTER EIGHT</span>
+          <span class="eyebrow">Family &amp; Friends</span>
+          <h2 class="section-title">Surrounded by Those Who Love Them</h2>
+        </div>
+      </div>
+      <div class="container" style="max-width:1400px;">
+        <div class="filmstrip" id="family-filmstrip" data-group="family"></div>
+        <div class="filmstrip-progress"><div class="filmstrip-progress__bar" id="filmstrip-progress-bar"></div></div>
+        <div class="filmstrip-controls">
+          <button type="button" id="filmstrip-prev" aria-label="Scroll left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" id="filmstrip-next" aria-label="Scroll right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="container">
+        <div class="scripture-split" id="family-scripture-split" style="margin-top:48px;" data-reveal>
+          <div class="scripture-split__media" id="family-scripture-media"></div>
+          <div class="scripture-split__text" data-scripture="1cor-16-14">
+            <span class="eyebrow">Family &amp; Friends</span>
+            <blockquote class="scripture-text">&ldquo;Let all your things be done with charity.&rdquo;</blockquote>
+            <cite class="scripture-reference">1 CORINTHIANS 16:14, KJV</cite>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE CELEBRATION ============ -->
+    <section id="celebration" class="chapter chapter--porcelain">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number">CHAPTER NINE</span>
+          <span class="eyebrow">The Celebration</span>
+          <h2 class="section-title">Joy, Laughter &amp; Gratitude</h2>
+        </div>
+        <div class="montage" id="celebration-montage" data-group="celebration"></div>
+        <div class="chapter-head is-centered" style="margin-top:48px;margin-bottom:0;" data-reveal>
+          <p class="scripture-text" data-scripture="1cor-13-4">&ldquo;Charity suffereth long, and is kind.&rdquo;</p>
+          <cite class="scripture-reference" data-scripture="1cor-13-4">1 CORINTHIANS 13:4 — KJV EXCERPT</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CINEMATIC FILM PREVIEW ============ -->
+    <section id="film-preview" class="chapter chapter--ivory">
+      <div class="container">
+        <div class="film-preview" data-reveal="scale">
+          <div id="film-preview-bg"></div>
+          <div class="film-preview-content">
+            <span class="eyebrow eyebrow--light">The Cinematic Film Experience</span>
+            <h2 class="section-title display-title--light" style="font-size:clamp(1.8rem,4vw,3rem);">Watch Their Story Unfold</h2>
+            <button type="button" class="play-button" data-open-cinematic aria-label="Play the cinematic wedding film">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <p class="body-text" style="color:rgba(255,255,255,0.75);max-width:420px;">A six-chapter cinematic retelling of their wedding day — photography, scripture and music of the moment, woven into one film.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPLETE GALLERY ============ -->
+    <section id="gallery" class="chapter chapter--porcelain">
+      <div class="container">
+        <div class="chapter-head">
+          <span class="chapter-number">CHAPTER TEN</span>
+          <span class="eyebrow">The Complete Album</span>
+          <h2 class="section-title">Every Beautiful Moment</h2>
+        </div>
+        <div class="gallery-meta"><span id="gallery-count"></span></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <div class="load-more-wrap">
+          <button type="button" id="gallery-load-more">Load More Photographs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOREVER & ALWAYS ============ -->
+    <section id="forever">
+      <div id="forever-bg"></div>
+      <div class="forever-content">
+        <svg class="forever-monogram monogram" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text x="24" y="32" text-anchor="middle" font-family="'Playfair Display', serif" font-size="22" fill="currentColor">S</text>
+        </svg>
+        <h2 class="display-title display-title--light" style="font-size:clamp(2.2rem,5vw,4rem);">Forever Looks Beautiful on You</h2>
+        <div data-scripture="1cor-13-8">
+          <p class="scripture-text scripture-text--light">&ldquo;Charity never faileth.&rdquo;</p>
+          <cite class="scripture-reference" style="color:var(--c-pale-gold);">1 CORINTHIANS 13:8 — KJV EXCERPT</cite>
+        </div>
+        <p class="body-text" style="color:rgba(255,255,255,0.78);max-width:480px;">May every chapter of your journey be filled with faith, laughter, grace and a love that grows stronger with every passing day.</p>
+        <h3 class="display-title--light" style="font-family:var(--font-serif-display);font-size:1.8rem;font-weight:500;">Mr. &amp; Mrs. Simpson</h3>
+        <div class="forever-actions">
+          <button type="button" data-open-cinematic>Replay the Film</button>
+          <a href="#gallery" data-scroll-gallery>Return to Gallery</a>
+          <button type="button" data-return-invitation>Return to Invitation</button>
+          <button type="button" data-share>Share the Experience</button>
+          <button type="button" data-scroll-top aria-label="Return to top">&#8593; Top</button>
+        </div>
+        <p class="forever-final-line">Bound by Love. Guided by Faith. Together, Forever.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ UNIVERSAL PHOTO VIEWER ============ -->
+<dialog id="photo-lightbox" aria-label="Photograph viewer">
+  <div class="lightbox-topbar">
+    <span id="lightbox-counter">1 / 1</span>
+    <div class="lightbox-actions">
+      <button type="button" id="lightbox-fav" class="fav-toggle" style="position:static;" aria-label="Mark as favourite">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.3-4.6-10-9.3C.3 8.4 2 4.5 6 4a5.4 5.4 0 0 1 6 3.4A5.4 5.4 0 0 1 18 4c4 .5 5.7 4.4 4 7.7C19.3 16.4 12 21 12 21z"/></svg>
+      </button>
+      <a id="lightbox-download" download aria-label="Download photograph" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" width="17" height="17"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+      </a>
+      <button type="button" id="lightbox-close" aria-label="Close viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="lightbox-stage">
+    <button type="button" class="lightbox-arrow prev" aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <img id="lightbox-image" src="" alt="">
+    <button type="button" class="lightbox-arrow next" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="lightbox-thumbstrip" id="lightbox-thumbstrip"></div>
+</dialog>
+
+<!-- ============ CINEMATIC FILM PLAYER ============ -->
+<dialog id="cinematic-player" aria-label="Cinematic wedding film">
+  <div class="cinema-canvas"></div>
+  <div class="cinema-progress"></div>
+  <span class="cinema-exit-hint">Press Esc to exit</span>
+  <div class="cinema-caption" hidden></div>
+  <div class="cinema-topbar">
+    <div class="cinema-volume">
+      <button type="button" id="cinema-mute" aria-label="Mute music" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M5 9v6h4l5 5V4L9 9H5z"/></svg></button>
+      <input type="range" id="cinema-volume" min="0" max="1" step="0.05" value="0.6" aria-label="Music volume">
+    </div>
+    <button type="button" id="cinema-fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button type="button" id="cinema-exit" aria-label="Exit film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="cinema-controls">
+    <button type="button" id="cinema-prev" aria-label="Previous scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button type="button" id="cinema-play" class="cinema-play" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+    <button type="button" id="cinema-restart" aria-label="Restart film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v6h6M20 20v-6h-6M4.5 15a8 8 0 1 0 1-9.5L4 8"/></svg></button>
+    <button type="button" id="cinema-next" aria-label="Next scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</dialog>
+
+<audio id="cinema-audio" data-has-source="false" loop></audio>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

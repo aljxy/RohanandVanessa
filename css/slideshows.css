@@ -1,0 +1,33 @@
+/* Generic slideshow engine styling hooks */
+.slideshow { position: relative; }
+.slideshow[data-autoplay="false"] .slide-nav { opacity: 1; }
+
+.slide-nav {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+.slide-nav button {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: var(--c-pale-gold);
+  cursor: pointer;
+  padding: 0;
+  transition: background 200ms, transform 200ms;
+}
+.slide-nav button.is-active { background: var(--c-deep-gold); transform: scale(1.2); }
+
+.pause-toggle {
+  position: absolute;
+  top: 16px; right: 16px;
+  z-index: 4;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  cursor: pointer;
+}
+.pause-toggle svg { width: 14px; height: 14px; }

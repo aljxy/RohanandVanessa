@@ -1,0 +1,660 @@
+.chapter {
+  position: relative;
+  padding: clamp(70px, 11vh, 140px) 0;
+}
+
+.chapter--ivory { background: var(--c-ivory); }
+.chapter--porcelain { background: var(--c-porcelain); }
+
+.chapter-head {
+  max-width: 640px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.chapter-head.is-centered { margin-left: auto; margin-right: auto; text-align: center; }
+
+.chapter-head .chapter-number { display: block; margin-bottom: 14px; }
+.chapter-head .section-title { margin: 10px 0 16px; }
+
+/* ===== Hero ===== */
+#hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 0;
+}
+
+.hero-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1600ms var(--ease-cinematic);
+}
+
+.hero-slide.is-active { opacity: 1; z-index: 1; }
+
+.hero-slide img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transform: scale(1.06);
+  transition: transform 7000ms linear;
+}
+
+.hero-slide.is-active img { transform: scale(1.14); }
+
+#hero::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(0deg, rgba(17,17,17,0.72) 0%, rgba(17,17,17,0.18) 48%, rgba(17,17,17,0.28) 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 0 clamp(20px, 5vw, 64px) clamp(70px, 9vh, 120px);
+  text-align: center;
+}
+
+.hero-content .eyebrow { color: var(--c-pale-gold); margin-bottom: 18px; display: block; }
+
+.hero-content .display-title { margin-bottom: 16px; }
+
+.hero-content .subtitle { color: var(--c-pale-gold); margin-bottom: 28px; }
+
+.hero-scripture {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.hero-scripture blockquote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: rgba(255,255,255,0.88);
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  margin: 0 0 8px;
+}
+
+.hero-scripture cite {
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--c-champagne);
+}
+
+.hero-controls {
+  position: absolute;
+  z-index: 3;
+  bottom: 28px;
+  right: clamp(20px, 5vw, 64px);
+  display: flex;
+  gap: 8px;
+}
+
+.hero-controls button {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-controls button svg { width: 15px; height: 15px; }
+
+.scroll-indicator {
+  position: absolute;
+  left: 50%; bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 22px; height: 36px;
+  border: 1.5px solid rgba(255,255,255,0.55);
+  border-radius: 14px;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+}
+.scroll-indicator::before {
+  content: "";
+  width: 3px; height: 7px;
+  background: #fff;
+  border-radius: 2px;
+  animation: scrollDot 1900ms ease-in-out infinite;
+}
+@keyframes scrollDot {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+
+/* ===== Love story editorial ===== */
+.love-story-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.love-story-grid .img-a { grid-column: 1 / 8; grid-row: 1; }
+.love-story-grid .img-b {
+  grid-column: 7 / 13;
+  grid-row: 1;
+  align-self: start;
+  margin-top: clamp(40px, 8vw, 110px);
+  z-index: 1;
+}
+.love-story-grid .img-c {
+  grid-column: 2 / 6;
+  grid-row: 1;
+  align-self: end;
+  z-index: 1;
+}
+
+.love-story-grid .img-a img, .love-story-grid .img-b img, .love-story-grid .img-c img {
+  aspect-ratio: 3 / 4;
+}
+
+.love-story-grid figure {
+  margin: 0;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(41,37,31,0.14);
+}
+.love-story-grid img { width: 100%; object-fit: cover; }
+
+.love-story-copy {
+  grid-column: 1 / 13;
+  max-width: 620px;
+  margin: 40px 0 0 auto;
+  text-align: right;
+}
+
+/* ===== Portrait chapter (Groom) ===== */
+.portrait-chapter {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+
+.portrait-chapter.is-reversed { direction: rtl; }
+.portrait-chapter.is-reversed > * { direction: ltr; }
+
+.portrait-stage {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  background: var(--c-charcoal);
+}
+
+.portrait-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-cinematic), transform 1400ms var(--ease-cinematic);
+  transform: scale(1.03);
+}
+.portrait-stage img.is-active { opacity: 1; transform: scale(1); z-index: 1; }
+
+.portrait-dots {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 7px;
+  z-index: 2;
+}
+.portrait-dots button {
+  width: 7px; height: 7px; border-radius: 50%;
+  border: none; background: rgba(255,255,255,0.45);
+  cursor: pointer; padding: 0;
+}
+.portrait-dots button.is-active { background: var(--c-white); }
+
+.portrait-copy { display: flex; flex-direction: column; gap: 18px; }
+.portrait-copy .scripture-text { margin: 6px 0; }
+
+/* ===== Bride floating carousel ===== */
+.bride-carousel {
+  position: relative;
+  height: clamp(420px, 62vw, 620px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.bride-carousel__track { position: relative; width: 100%; height: 100%; }
+
+.bride-carousel__item {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(300px, 58vw);
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(41,37,31,0.22);
+  transition: transform 650ms var(--ease-cinematic), opacity 650ms var(--ease-cinematic), filter 650ms var(--ease-cinematic);
+}
+.bride-carousel__item img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+
+.bride-carousel__progress {
+  display: flex; gap: 8px;
+  justify-content: center;
+  margin-top: 28px;
+}
+.bride-carousel__progress span {
+  width: 20px; height: 2px;
+  background: var(--c-pale-gold);
+  transition: background 300ms;
+}
+.bride-carousel__progress span.is-active { background: var(--c-deep-gold); }
+
+/* ===== Sacred covenant ===== */
+.covenant {
+  position: relative;
+  text-align: center;
+  padding: clamp(80px, 14vh, 170px) 0;
+  overflow: hidden;
+}
+
+.covenant-ornament {
+  width: 60px; height: 60px;
+  margin: 0 auto 30px;
+  color: var(--c-champagne);
+}
+
+.covenant-media {
+  max-width: 640px;
+  margin: 48px auto 0;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(41,37,31,0.16);
+}
+.covenant-media img { width: 100%; display: block; }
+
+/* ===== Ceremony curtain reveal ===== */
+.ceremony-stage {
+  position: relative;
+  aspect-ratio: 16/10;
+  max-height: 86vh;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  background: var(--c-charcoal);
+}
+
+.ceremony-slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  clip-path: inset(0 0 0 0);
+}
+.ceremony-slide img { width: 100%; height: 100%; object-fit: contain; background: var(--c-cinematic-black); }
+.ceremony-slide.is-active { opacity: 1; z-index: 1; }
+.ceremony-slide.is-entering {
+  animation: curtainReveal 1100ms var(--ease-cinematic) forwards;
+}
+@keyframes curtainReveal {
+  from { clip-path: inset(0 50% 0 50%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.ceremony-caption {
+  position: absolute;
+  left: 28px; bottom: 24px;
+  z-index: 2;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.ceremony-nav {
+  position: absolute;
+  right: 20px; bottom: 20px;
+  z-index: 2;
+  display: flex; gap: 8px;
+}
+.ceremony-nav button {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(0,0,0,0.25);
+  color: #fff; cursor: pointer;
+}
+
+/* ===== Bento grid (wedding party) ===== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: 150px;
+  gap: 14px;
+}
+
+.bento-item {
+  position: relative;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: border-color var(--duration-fast) var(--ease-cinematic);
+}
+.bento-item:hover { border-color: var(--c-champagne); }
+.bento-item img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 18%;
+  transition: transform 700ms var(--ease-cinematic);
+}
+.bento-item:hover img { transform: scale(1.06); }
+
+.bento-item.span-2x2 { grid-column: span 2; grid-row: span 2; }
+.bento-item.span-2x1 { grid-column: span 2; grid-row: span 1; }
+.bento-item.span-1x2 { grid-column: span 1; grid-row: span 2; }
+.bento-item.span-3x2 { grid-column: span 3; grid-row: span 2; }
+.bento-item.span-1x1 { grid-column: span 1; grid-row: span 1; }
+
+/* ===== Newlyweds ===== */
+.newlyweds-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+
+#newlyweds-split-a img, #newlyweds-split-b img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 15%;
+}
+
+.scroll-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 70px);
+  align-items: start;
+}
+
+.scroll-story__sticky {
+  position: sticky;
+  top: calc(var(--nav-height) + 24px);
+  aspect-ratio: 4/5;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(41,37,31,0.18);
+}
+.scroll-story__sticky img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center 15%;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-cinematic);
+}
+.scroll-story__sticky img.is-active { opacity: 1; }
+
+.scroll-story__steps { display: flex; flex-direction: column; gap: 46vh; padding: 10vh 0; }
+.scroll-story__step { max-width: 420px; opacity: 0.35; transition: opacity 500ms var(--ease-cinematic); }
+.scroll-story__step.is-active { opacity: 1; }
+
+/* Digital wedding book */
+.wedding-book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.book-stage {
+  position: relative;
+  width: min(900px, 100%);
+  aspect-ratio: 16/10;
+  perspective: 2400px;
+}
+
+.book-page {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background: var(--c-white);
+  box-shadow: 0 20px 50px rgba(41,37,31,0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.book-page.left { left: 0; border-radius: var(--radius-medium) 0 0 var(--radius-medium); }
+.book-page.right { right: 0; border-radius: 0 var(--radius-medium) var(--radius-medium) 0; }
+.book-page img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+
+.book-seam {
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 16px;
+  margin-left: -8px;
+  background: linear-gradient(90deg, rgba(0,0,0,0.12), rgba(0,0,0,0.02), rgba(0,0,0,0.12));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.book-page-number {
+  position: absolute;
+  bottom: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--c-champagne);
+  z-index: 3;
+}
+.book-page.left .book-page-number { left: 20px; }
+.book-page.right .book-page-number { right: 20px; }
+
+.book-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.book-controls button {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--c-pale-gold);
+  background: var(--c-white);
+  cursor: pointer;
+}
+.book-controls__label {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--c-grey);
+}
+
+/* ===== Family filmstrip ===== */
+.filmstrip {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 10px 4px 26px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-champagne) transparent;
+}
+.filmstrip img { height: clamp(260px, 42vw, 420px); width: auto; border-radius: var(--radius-medium); scroll-snap-align: center; cursor: pointer; }
+
+.filmstrip-controls {
+  display: flex; justify-content: center; gap: 10px; margin-top: 4px;
+}
+.filmstrip-controls button {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--c-pale-gold); background: var(--c-white); cursor: pointer;
+}
+
+.filmstrip-progress {
+  height: 2px;
+  background: var(--c-pale-gold);
+  border-radius: 2px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+.filmstrip-progress__bar { height: 100%; background: var(--c-deep-gold); width: 10%; transition: width 200ms; }
+
+/* ===== Celebration montage ===== */
+.montage {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 210px;
+  gap: 14px;
+}
+.montage .m-dom { grid-column: span 2; grid-row: span 2; }
+.montage figure { margin: 0; border-radius: var(--radius-medium); overflow: hidden; cursor: pointer; }
+.montage img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+
+/* ===== Film preview strip on main page ===== */
+.film-preview {
+  position: relative;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  min-height: 56vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--c-cinematic-black);
+}
+.film-preview img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55;
+}
+.film-preview::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.25), rgba(0,0,0,0.7));
+}
+.film-preview-content { position: relative; z-index: 1; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 24px; }
+
+.play-button {
+  width: 84px; height: 84px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-cinematic), background var(--duration-fast);
+}
+.play-button:hover { transform: scale(1.06); background: rgba(255,255,255,0.18); }
+.play-button svg { width: 26px; height: 26px; margin-left: 4px; color: #fff; }
+
+/* ===== Gallery ===== */
+.gallery-grid {
+  columns: 4 260px;
+  column-gap: 16px;
+}
+.gallery-grid figure {
+  margin: 0 0 16px;
+  break-inside: avoid;
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+.gallery-grid img {
+  width: 100%; display: block;
+  transition: transform 500ms var(--ease-cinematic);
+}
+.gallery-grid figure:hover img { transform: scale(1.04); }
+
+.gallery-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  color: var(--c-grey);
+  font-size: 0.85rem;
+}
+
+.load-more-wrap { display: flex; justify-content: center; margin-top: 36px; }
+.load-more-wrap button {
+  padding: 14px 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--c-champagne);
+  background: transparent;
+  color: var(--c-deep-gold);
+  cursor: pointer;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+}
+.load-more-wrap button:hover { background: rgba(var(--c-champagne-rgb), 0.12); }
+
+/* ===== Forever / closing ===== */
+#forever {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+#forever img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+#forever::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(17,17,17,0.5), rgba(17,17,17,0.78));
+}
+.forever-content {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  padding: 40px 20px;
+}
+.forever-monogram { width: 44px; height: 44px; color: var(--c-champagne); }
+.forever-actions {
+  display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 10px;
+}
+.forever-actions button, .forever-actions a {
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 200ms;
+}
+.forever-actions button:hover, .forever-actions a:hover { background: rgba(255,255,255,0.2); }
+
+.forever-final-line {
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--c-pale-gold);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 980px) {
+  .portrait-chapter { grid-template-columns: 1fr; }
+  .portrait-chapter.is-reversed { direction: ltr; }
+  .portrait-stage { aspect-ratio: 4/3.4; }
+  .love-story-grid .img-a, .love-story-grid .img-b, .love-story-grid .img-c { grid-column: 1/13; margin-top: 0; }
+  .love-story-copy { text-align: left; margin: 20px 0 0; }
+  .scroll-story { grid-template-columns: 1fr; }
+  .scroll-story__sticky { position: relative; top: 0; aspect-ratio: 4/3.2; }
+  .scroll-story__steps { gap: 36px; padding: 20px 0; }
+  .scroll-story__step { opacity: 1; }
+  .newlyweds-split { grid-template-columns: 1fr; }
+  .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+  .bento-item.span-3x2 { grid-column: span 2; }
+  .montage { grid-template-columns: repeat(2, 1fr); }
+  .montage .m-dom { grid-column: span 2; grid-row: span 2; }
+  .gallery-grid { columns: 2 160px; }
+}
