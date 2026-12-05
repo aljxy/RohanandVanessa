@@ -235,6 +235,11 @@
   justify-content: center;
   touch-action: pan-y;
   user-select: none;
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  .bride-carousel__item { width: min(260px, 50vw); }
 }
 
 .bride-carousel__track { position: relative; width: 100%; height: 100%; }
